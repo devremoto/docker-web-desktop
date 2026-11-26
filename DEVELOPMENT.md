@@ -87,7 +87,7 @@ curl -X DELETE http://localhost:3000/api/networks/{network_id}
 ### Backend Development
 - Use `npm run dev` for auto-restart on file changes
 - Check logs for Docker API connection issues
-- Ensure Docker Desktop is running before starting the backend
+- Ensure Docker is running before starting the backend (installed by `install.cmd` / `install.sh`, or Docker Desktop)
 
 ### Frontend Development
 - Hot reload is enabled by default with Vite
@@ -103,7 +103,7 @@ curl -X DELETE http://localhost:3000/api/networks/{network_id}
 
 ### Backend Won't Start
 - **Port 3000 in use**: Kill process on port 3000 or change PORT in .env
-- **Docker connection error**: Ensure Docker Desktop is running
+- **Docker connection error**: Ensure Docker is running (`docker info`); on Windows without Docker Desktop, run `install.cmd` again to repair
 - **Module not found**: Run `npm install` in backend directory
 
 ### Frontend Won't Start

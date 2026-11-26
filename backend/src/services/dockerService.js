@@ -64,6 +64,10 @@ class DockerService {
         } else if (options.dockerOptions) {
             this.docker = new Docker(options.dockerOptions);
             this.useWSL = false;
+        } else if (process.env.DOCKER_HOST) {
+            // DOCKER_HOST (e.g. tcp://127.0.0.1:2375 set by install.cmd for the WSL engine) wins over the default socket
+            this.docker = new Docker();
+            this.useWSL = false;
         } else {
             // Default: local Docker Desktop
             this.docker = new Docker({

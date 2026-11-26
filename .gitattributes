@@ -1,0 +1,6 @@
+# Installers run on Linux/WSL/macOS shells and Windows cmd: keep their native line endings.
+*.sh       text eol=lf
+*.command  text eol=lf
+*.cmd      text eol=crlf
+*.bat      text eol=crlf
+*.ps1      text eol=crlf

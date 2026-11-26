@@ -6,12 +6,12 @@ For full project setup and backend instructions, see the root `README.md`.
 
 ## WSL2 + Docker Notes
 
-If you run the app against Docker in WSL, use the automated scripts from the repository root:
+To install Docker without Docker Desktop, use the installers in the repository root:
 
-- `public/install-wsl2.bat` (run on Windows as Administrator)
-- `public/install-docker-wsl2.sh` (run inside WSL)
+- `install.cmd` on Windows (WSL2 + Docker Engine + Compose)
+- `install.sh` on Linux, `install.command` on macOS
 
-After installation inside WSL, verify:
+After installation, verify:
 
 ```bash
 docker --version

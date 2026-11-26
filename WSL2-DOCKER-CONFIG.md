@@ -4,28 +4,29 @@ This guide explains how to configure the Docker Web Desktop to access containers
 
 ## Prerequisites
 
-- Windows with WSL2 installed
-- Docker Desktop for Windows OR Docker installed in WSL2
+- Windows 10 2004+ or Windows 11
+- Docker installed in WSL2 (set up by `install.cmd`) OR Docker Desktop for Windows
 - Docker Web Desktop application
 
 ## Recommended Installation Flow
 
-1. Run `public/install-wsl2.bat` as Administrator on Windows.
-2. Let the script install WSL2 and then execute Docker setup inside Ubuntu/WSL.
-3. If prompted, reboot and launch Ubuntu once to complete first-time initialization.
-4. Inside WSL, verify:
+1. Double-click `install.cmd` in the project root (it asks for administrator permission).
+2. The installer enables WSL2, reuses or installs Ubuntu, installs Docker Engine + Compose inside it and starts the app.
+3. If Windows needs a restart, setup continues by itself after you sign in again.
+4. Open a new terminal and verify from Windows:
 
-   ```bash
-   docker --version
+   ```bat
+   docker version
    docker compose version
-   docker run hello-world
    ```
+
+The installer already does Method 1 below for you: the Docker API listens on `tcp://127.0.0.1:2375` inside WSL and `DOCKER_HOST` is set in Windows. See the root `README.md` for all installer options.
 
 ## Configuration Methods
 
 ### Method 1: TCP Connection (Recommended for separate WSL2 Docker)
 
-If you have Docker running inside WSL2 (not Docker Desktop), you need to expose the Docker daemon on TCP:
+If you have Docker running inside WSL2 (not Docker Desktop) and did not use `install.cmd`, you need to expose the Docker daemon on TCP:
 
 1. **In your WSL2 terminal**, edit the Docker daemon configuration:
 

@@ -72,47 +72,36 @@ docker-web-desktop/
 
 ## 🚀 Quick Start
 
-### Prerequisites
+### One-click installer (recommended, no Docker Desktop needed)
 
-Before you begin, ensure you have the following installed:
+| System | How to run | What it sets up |
+|--------|------------|-----------------|
+| 🪟 **Windows 10 2004+ / 11** | Double-click `install.cmd` | WSL2 + Ubuntu, Docker Engine + Compose inside WSL, `docker` / `docker-compose` in every Windows terminal, background engine at sign-in, Start Menu/Desktop shortcut |
+| 🐧 **Linux** | `./install.sh` | Docker Engine + Compose plugin from Docker's official repos (systemd), docker group, app menu entry |
+| 🍎 **macOS** | Double-click `install.command` (or `./install.sh`) | Homebrew + Colima + docker CLI + compose/buildx plugins, engine at login, launcher in `~/Applications` |
+
+The installers are **idempotent**: every step checks the current state first, so running them again only repairs what is missing. On Windows, if a restart is needed to enable WSL2, setup resumes by itself after you sign in again.
+
+At the end the app is built, started and opened in the browser at **http://localhost:5174** (skip the opening with `-NoLaunch` / `--no-launch`).
+
+Windows details:
+
+- Reuses an existing Ubuntu WSL distro, or installs `Ubuntu-22.04` (pick another with `install.cmd -Distro <name>`).
+- `docker` / `docker compose` / `docker-compose` typed in Windows run against the WSL engine (`%ProgramData%\DockerWebDesktop\bin`).
+- The Docker API is also exposed on `tcp://127.0.0.1:2375` and `DOCKER_HOST` is set, so Windows tools (and the backend run natively with `start.bat`) reach the same engine. Use `-NoTcp` to skip this.
+- Other options: `-Unattended`, `-SkipApp`, `-NoLaunch`, `-Uninstall` (also from *Settings > Apps*), `-Uninstall -Purge` (also removes Docker Engine and its data from the distro).
+- Log: `%ProgramData%\DockerWebDesktop\install.log`.
+
+Linux/macOS options: `./install.sh --yes`, `--skip-app`, `--no-launch`, `--uninstall`.
+
+### Manual prerequisites (development without the installer)
 
 | Requirement | Version | Download |
 |-------------|---------|----------|
 | 🟢 **Node.js** | 18+ | [nodejs.org](https://nodejs.org/) |
-| 🐳 **Docker Desktop** | Latest | [docker.com](https://www.docker.com/products/docker-desktop/) |
+| 🐳 **Docker Engine** (or Docker Desktop) | Latest | [docs.docker.com](https://docs.docker.com/engine/install/) |
 | 📦 **npm** | 8+ | Included with Node.js |
 | 🔧 **Git** | Latest | [git-scm.com](https://git-scm.com/) |
-
-### Windows + WSL2 Quick Install
-
-If you are on Windows and want Docker Engine running inside WSL (with Docker Compose), use the automated scripts:
-
-```bat
-:: Run as Administrator from project root
-public\install-wsl2.bat
-```
-
-What the script does:
-
-- Checks and installs Node.js LTS (via winget when available)
-- Installs/enables WSL2 and Ubuntu
-- Calls bash inside WSL to install Docker Engine and Docker Compose
-- Verifies both with `docker --version` and compose version checks
-
-You can also run the Linux-side script directly inside Ubuntu/WSL:
-
-```bash
-chmod +x public/install-docker-wsl2.sh
-./public/install-docker-wsl2.sh
-```
-
-Verify after installation inside WSL:
-
-```bash
-docker --version
-docker compose version
-docker run hello-world
-```
 
 ### Installation
 
