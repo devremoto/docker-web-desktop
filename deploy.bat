@@ -8,14 +8,14 @@ echo 🐳 Docker Web Desktop - Deployment Script
 echo ===========================================
 
 :: Check if Docker is running
-docker info >nul 2>&1
+call docker info >nul 2>&1
 if errorlevel 1 (
     echo ❌ Docker is not running. Please start Docker and try again.
     exit /b 1
 )
 
 :: Check if Docker Compose is available
-docker-compose --version >nul 2>&1
+call docker-compose --version >nul 2>&1
 if errorlevel 1 (
     echo ❌ Docker Compose is not installed. Please install Docker Compose and try again.
     exit /b 1
@@ -44,7 +44,7 @@ goto help
 :start
 echo 🚀 Starting Docker Web Desktop in production mode...
 call :ensure_bridge
-docker-compose up -d --build
+call  docker-compose up -d --build
 if errorlevel 0 (
     echo ✅ Application started successfully!
     echo 🌐 Frontend: http://localhost
@@ -55,21 +55,21 @@ goto end
 :dev
 echo 🚀 Starting Docker Web Desktop in development mode...
 call :ensure_bridge
-docker-compose -f docker-compose.dev.yml up --build
+call docker-compose -f docker-compose.dev.yml up --build
 goto end
 
 :stop
 echo 🛑 Stopping Docker Web Desktop...
-docker-compose down
-docker-compose -f docker-compose.dev.yml down >nul 2>&1
+call docker-compose down
+call docker-compose -f docker-compose.dev.yml down >nul 2>&1
 echo ✅ Application stopped successfully!
 goto end
 
 :restart
 echo 🔄 Restarting Docker Web Desktop...
 call :ensure_bridge
-docker-compose down
-docker-compose up -d --build
+call docker-compose down
+call docker-compose up -d --build
 if errorlevel 0 (
     echo ✅ Application restarted successfully!
 )
@@ -108,19 +108,19 @@ goto :eof
 
 :logs
 echo 📋 Showing application logs...
-docker-compose logs -f
+call docker-compose logs -f
 goto end
 
 :clean
 echo 🧹 Cleaning up Docker Web Desktop...
-docker-compose down -v --rmi all --remove-orphans
-docker-compose -f docker-compose.dev.yml down -v --rmi all --remove-orphans >nul 2>&1
+call docker-compose down -v --rmi all --remove-orphans
+call docker-compose -f docker-compose.dev.yml down -v --rmi all --remove-orphans >nul 2>&1
 echo ✅ Cleanup completed!
 goto end
 
 :build
 echo 🔨 Building Docker images...
-docker-compose build --no-cache
+call docker-compose build --no-cache
 if errorlevel 0 (
     echo ✅ Images built successfully!
 )
@@ -128,10 +128,10 @@ goto end
 
 :status
 echo 📊 Container status:
-docker-compose ps
+call docker-compose ps
 echo.
 echo 📊 Development container status:
-docker-compose -f docker-compose.dev.yml ps >nul 2>&1 || echo No development containers running
+call docker-compose -f docker-compose.dev.yml ps >nul 2>&1 || echo No development containers running
 goto end
 
 :help

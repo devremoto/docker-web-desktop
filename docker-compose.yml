@@ -53,7 +53,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        VITE_API_BASE_URL: http://backend:3333
+        VITE_API_BASE_URL: http://localhost:3333
     container_name: docker-web-desktop-frontend
     restart: unless-stopped
     ports:
@@ -63,8 +63,8 @@ services:
         condition: service_healthy
     environment:
       - NODE_ENV=docker
-      - VITE_API_BASE_URL=http://backend:3333
-      - API_BASE_URL=http://backend:3333
+      - VITE_API_BASE_URL=http://localhost:3333
+      - API_BASE_URL=http://localhost:3333
     networks:
       - app-network
     links:
